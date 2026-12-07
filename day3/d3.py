@@ -34,23 +34,27 @@ def p2():
 
         squares = 0
 
-        found = set() 
-
         for row in range(ROWS):
             for col in range(COLS):
                 if grid[row][col] != '#':
                     continue
-                for i in range(COLS-1, col, -1):
-                    if grid[row][i] != '#':
-                        continue
+                for j in range(row, ROWS):
+                    for i in range(COLS-1, col, -1):
+                        down = j - row
+                        right = i - col
 
-                    d = i - col
+                        if j + right >= ROWS or col - down < 0:
+                            continue
 
-                    if row + d >= ROWS or grid[row + d][i] != '#' or grid[row + d][col] != '#':
-                        continue
-                    squares += 1
+                        if (grid[j][i] != '#' 
+                            or grid[row + right][col - down] != '#'
+                            or grid[j + right][i - down] != '#'):
+                            continue
+
+
+                        squares += 1
         print(squares)
-p1()
+p2()
 
 
 
